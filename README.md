@@ -1,32 +1,34 @@
 # Warehouse Management System - API
 
-A Django REST Framework API for warehouse inventory management, occupancy history, authentication and role-based user administration.
+A Django REST Framework API for warehouse inventory management, pallet operations, occupancy history, authentication and role-based user administration.
+
+## Live deployment
+
+- API health check: https://ananyapal.pythonanywhere.com/api/health/
+- Frontend: https://warehouse-management-dei.pages.dev/
+- Frontend repository: https://github.com/ananyapal/warehouse-ui
+
+The backend is hosted on PythonAnywhere with persistent SQLite storage and HTTPS access.
 
 ## Technology stack
 
-- Python 3.13
-- Django
-- Django REST Framework
-- SQLite
-- DRF token authentication
-
-Local development was performed using Python 3.13.1.
+Python 3.13.1, Django, Django REST Framework, SQLite and DRF token authentication.
 
 ## Local setup
 
-Create and activate a Python virtual environment.
+Create a Python virtual environment:
 
 ```bash
 python -m venv .venv
 ```
 
-Windows PowerShell:
+Activate on Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-Linux/macOS:
+Activate on Linux/macOS:
 
 ```bash
 source .venv/bin/activate
@@ -41,7 +43,7 @@ python manage.py migrate --noinput
 
 ## Demo data
 
-Provide the following environment variables with disposable local credentials:
+Configure the following environment variables with disposable local credentials:
 
 - EVAL_ADMIN_USERNAME
 - EVAL_ADMIN_PASSWORD
@@ -50,15 +52,13 @@ Provide the following environment variables with disposable local credentials:
 - EVAL_TECHNICIAN_USERNAME
 - EVAL_TECHNICIAN_PASSWORD
 
-Run:
+Initialize the database:
 
 ```bash
 python manage.py seed_demo
 ```
 
-The seed command prepares warehouse locations, sample pallets, shuttle information, occupancy history and demo accounts.
-
-Existing warehouse data is retained during normal repeated setup.
+The seed command initializes warehouse locations, sample pallets, shuttle information, seven-day occupancy history and demo accounts. It is idempotent and preserves existing warehouse data during repeated setup.
 
 ## Run the API
 
@@ -78,7 +78,7 @@ Health endpoint: http://127.0.0.1:8000/api/health/
 | DJANGO_ALLOWED_HOSTS | Comma-separated allowed hostnames |
 | CORS_ALLOWED_ORIGINS | Comma-separated permitted frontend origins |
 
-Production deployments should use a secure secret key, disabled debug mode and explicitly configured hostnames and origins.
+The hosted backend uses a private secret key, disabled debug mode and explicitly configured hostnames and frontend origins.
 
 ## API endpoints
 
@@ -104,10 +104,12 @@ Authenticated requests use the following header:
 Authorization: Token <token>
 ```
 
-## Evaluation
+Role-based permissions are enforced on the backend.
+
+## Evaluation and testing
 
 The `evaluation.json` file specifies additional setup commands, environment configuration and the readiness endpoint.
 
-Manual API verification was performed for authentication, authorization, account management and health checks. Browser-based integration tests are maintained in the frontend repository.
+Authentication, authorization, account management and API health checks were manually verified. All three Playwright end-to-end integration tests passed locally.
 
-Frontend repository and hosted API links will be added before submission.
+Automated tests and additional project documentation are available in the [frontend repository](https://github.com/ananyapal/warehouse-ui).
